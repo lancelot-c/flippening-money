@@ -594,7 +594,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
       <div class="step">
         <div class="num">02</div>
         <h3>Sell BTC calls</h3>
-        <p>Every week, the vault automatically sells BTC call options 2% out of the money (with a strike price 2% above BTC's current price). The calls are sized to match the full dollar value of the vault's ETH, which backs them as collateral.</p>
+        <p>Every week, the vault automatically sells BTC call options 4% out of the money (with a strike price 4% above BTC's current price). The calls are sized to match the full dollar value of the vault's ETH, which backs them as collateral.</p>
       </div>
       <div class="step">
         <div class="num">03</div>
@@ -790,11 +790,11 @@ footer a:hover,footer a:focus-visible{color:#fff}
       </details>
       <details>
         <summary>How are the trades chosen?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
-        <div class="a"><p>The vault follows the same rule every week: it sells BTC calls with a strike 2% above BTC's current price, sized to the full dollar value of the vault's ETH. When the calls expire worthless, the USDC premium is swapped to ETH.</p></div>
+        <div class="a"><p>The vault follows the same rule every week: it sells BTC calls with a strike 4% above BTC's current price, sized to the full dollar value of the vault's ETH. When the calls expire worthless, the USDC premium is swapped to ETH.</p></div>
       </details>
       <details>
-        <summary>Why a 2% out-of-the-money strike?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
-        <div class="a"><p>It's a trade-off between income and safety. A strike closer to BTC's price earns a bigger premium, but the calls end up losing money more often. A strike further away loses less often, but earns so little that it buys very little ETH.</p><p>2% sits in between: a meaningful premium every week, with a small buffer before a BTC rise starts to cost anything. The buffer doesn't need to be wide, because when BTC rises past it, ETH usually rises too.</p></div>
+        <summary>Why a 4% out-of-the-money strike?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>It's a trade-off between income and safety. A strike closer to BTC's price earns a bigger premium, but the calls end up losing money more often. A strike further away loses less often, but earns so little that it buys very little ETH.</p><p>4% sits in between: a meaningful premium every week, with a small buffer before a BTC rise starts to cost anything. The buffer doesn't need to be wide, because when BTC rises past it, ETH usually rises too.</p></div>
       </details>
       <details>
         <summary>Who are the BTC calls sold to?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
