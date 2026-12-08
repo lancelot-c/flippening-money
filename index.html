@@ -364,6 +364,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
         <a href="#scenarios">Scenarios</a>
         <a href="#risk">Risks</a>
         <a href="#faq">FAQ</a>
+        <!-- <a href="https://t.me/+gojo5kb1Z3w5ZDZk" target="_blank" rel="noopener noreferrer">Telegram</a> -->
       </nav>
       <a class="btn btn-yellow btn-sm" href="https://t.me/+gojo5kb1Z3w5ZDZk" target="_blank" rel="noopener noreferrer">
         <svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
@@ -751,7 +752,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
       <h2>What can go wrong</h2>
     </div>
     <ul>
-      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17" stroke-dasharray="2 2.5"/><path d="M4 19l5-6 4 3 7-8"/></svg><b>90% APR is on the premium, not the ETH</b>The premium APR is high to account for the high-volatility of BTC. Realised returns have been and will be lower, and can be negative.</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17" stroke-dasharray="2 2.5"/><path d="M4 19l5-6 4 3 7-8"/></svg><b>90% APR is on the premium, not the ETH</b>The premium APR is high to account for BTC's high volatility. Realised returns have been and will be lower, and can be negative.</li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14"/><path d="M12 20V10"/><path d="M8 14l4-4 4 4"/></svg><b>Call losses have no ceiling</b>If BTC rises past the strike, the loss on the calls keeps growing as BTC climbs. Gains on your ETH usually offset it, but if BTC rallies hard while ETH lags, you can lose more than the premiums you've earned.</li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/><path d="M13.5 5l-3 14"/></svg><b>Smart contract and venue risk</b>We rely entirely on Derive's infrastructure and smart contracts. Those contracts can have bugs, and Derive can halt trading or misprice options. Audits reduce the risk of bugs; they don't eliminate it.</li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><b>Not every premium buys ETH</b>Losses on the BTC calls are paid in USDC, so after a losing week the vault's USDC balance can go negative. When that happens, new premiums go toward repaying that debt first, and the vault only resumes buying ETH once its USDC balance is back above zero.</li>
@@ -803,6 +804,10 @@ footer a:hover,footer a:focus-visible{color:#fff}
       <details>
         <summary>Can you touch my funds?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
         <div class="a"><p>No. Your ETH sits in a non-custodial vault hosted on Derive, and Derive's smart contracts prevent us from withdrawing your funds, even if we wanted to. You still take on Derive's own smart contract and venue risk, listed in <a href="#risk">What can go wrong</a>.</p></div>
+      </details>
+      <details>
+        <summary>What is the APR of the vault?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>We can't know it in advance, because it depends on what BTC does over the year.</p><p>If BTC keeps rising all year and pushes past most of the strikes, the losses on the calls eat up the premiums, and the APR could be close to zero. If BTC keeps falling, every call expires worthless, the vault keeps every premium, and the APR could approach 100%.</p><p>Our early tests suggest that around 10% APR is achievable, roughly four times what Lido pays for staking ETH as stETH. That's an estimate, not a promise.</p></div>
       </details>
       <details>
         <summary>How much does it cost?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
