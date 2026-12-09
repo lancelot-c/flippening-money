@@ -320,8 +320,15 @@ section{padding:clamp(80px,11vw,150px) 0}
 }
 
 footer{background:var(--night);color:var(--faint);padding:calc(36px + var(--r-panel)) 0 40px;margin-top:calc(-1 * var(--r-panel))}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px}
-footer .credit{flex-basis:100%}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px 40px;font-size:14px}
+footer .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+footer .side.flex-start{align-items:flex-start}
+footer .side.flex-end{align-items:flex-end}
+footer .socials{display:flex;gap:16px}
+@media(max-width:800px){
+  footer .wrap{flex-direction:column}
+  footer .side.flex-end{align-items:flex-start}
+}
 footer a{transition:color .2s}
 footer a:hover,footer a:focus-visible{color:#fff}
 
@@ -342,7 +349,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
 </head>
 <body>
 
-<a class="announce" href="https://t.me/+gojo5kb1Z3w5ZDZk"><b>We’re not live yet.</b> <span>Join our Telegram to get notified when we launch.</span></a>
+<!-- <a class="announce" href="https://t.me/+gojo5kb1Z3w5ZDZk"><b>We’re not live yet.</b> <span>Join our Telegram to get notified when we launch.</span></a> -->
 
 <div id="top" class="hero">
   <div class="wrap">
@@ -357,7 +364,8 @@ footer a:hover,footer a:focus-visible{color:#fff}
         Flippening.money
       </a>
       <span class="badge">Built on Derive</span>
-      <!-- <span class="badge">🥇 #1 Derive vault by TVL</span> -->
+       <!-- 🥇 #1 Derive vault by TVL -->
+      <!-- <span class="badge">🥈 #2 Derive vault by TVL</span> -->
       <nav>
         <a href="#how">How it works</a>
         <a href="#compare">Compare</a>
@@ -368,7 +376,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
       </nav>
       <a class="btn btn-yellow btn-sm" href="https://t.me/+gojo5kb1Z3w5ZDZk" target="_blank" rel="noopener noreferrer">
         <svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        Join our Telegram
+        Telegram
       </a>
     </header>
 
@@ -387,7 +395,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
             Flippening.money sells weekly BTC calls against your ETH and uses the premiums to buy more ETH.
         </p>
         <div class="actions">
-          <a class="btn btn-yellow" href="https://app.derive.xyz/vaults/124028" target="_blank" rel="noopener noreferrer">Deposit ETH
+          <a class="btn btn-yellow" href="https://app.derive.xyz/vaults/125699" target="_blank" rel="noopener noreferrer">Deposit ETH
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="btn btn-ghost" href="#how">How it works</a>
@@ -839,7 +847,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
   <div class="wrap">
     <div class="cta-inner">
       <h2>Flippening or not, keep accumulating ETH</h2>
-      <a class="btn btn-black btn-lg" href="https://app.derive.xyz/vaults/124028" target="_blank" rel="noopener noreferrer">Deposit ETH
+      <a class="btn btn-black btn-lg" href="https://app.derive.xyz/vaults/125699" target="_blank" rel="noopener noreferrer">Deposit ETH
         <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <a class="to-top" href="#top">Back to top</a>
@@ -849,9 +857,18 @@ footer a:hover,footer a:focus-visible{color:#fff}
 
 <footer>
   <div class="wrap">
-    <span>Flippening.money — Earn ETH from BTC volatility</span>
-    <span>Not financial advice. Capital at risk.</span>
-    <span class="credit">Built and curated by Lancelot Chardonnet (<a href="https://x.com/frigodor" target="_blank" rel="noopener">@frigodor</a>)</span>
+    <div class="side flex-start">
+        <span>Flippening.money — Earn ETH from BTC volatility</span>
+        <span>Not financial advice. Capital at risk.</span>
+    </div>
+
+    <div class="side flex-end">
+      <span class="socials">Socials: 
+        <a href="https://x.com/flippeningETH" target="_blank" rel="noopener">X</a>
+        <a href="https://t.me/+gojo5kb1Z3w5ZDZk" target="_blank" rel="noopener">Telegram</a>
+      </span>
+      <span>Built and curated by Lancelot Chardonnet (<a href="https://x.com/frigodor" target="_blank" rel="noopener">@frigodor</a>)</span>
+    </div>
   </div>
 </footer>
 
