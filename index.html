@@ -673,7 +673,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
           </tr>
           <tr>
             <th scope="row">No liquidation</th>
-            <td class="me">Liquidation only if BTC outruns ETH by ~100% (e.g. BTC 2x, ETH flat)</td>
+            <td class="me">Liquidation only if BTC outruns ETH by ~100% in a single week (e.g. BTC 2x, ETH flat)</td>
             <td>The higher the leverage, the easier it is to be liquidated</td>
             <td><span class="mk yes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></span></td>
           </tr>
@@ -795,11 +795,11 @@ footer a:hover,footer a:focus-visible{color:#fff}
       </details>
       <details>
         <summary>Why does this strategy work?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
-        <div class="a"><p><a href="https://defillama.com/correlation" target="_blank" rel="noopener noreferrer">According to DefiLlama</a>, BTC and ETH have a correlation of about 0.9, one of the highest between any two major crypto assets. They tend to move together, and because ETH's market cap is much smaller than BTC's, ETH tends to amplify BTC's moves.</p><p>That's why, when the vault loses on the BTC calls, the gains on your ETH very often make up for it, so the strategy works in normal market conditions.</p><p>The opportunity comes from the gap between BTC's and ETH's market caps, which is where the name Flippening.money comes from. Once the flippening happens and ETH becomes the bigger asset, this opportunity will likely disappear.</p></div>
+        <div class="a"><p><a href="https://defillama.com/correlation" target="_blank" rel="noopener noreferrer">According to DefiLlama</a>, BTC and ETH have a correlation of about 0.9, one of the highest between any two major crypto assets. They tend to move together, and because ETH's market cap is much smaller than BTC's, ETH tends to amplify BTC's moves.</p><p>That's why, when the vault loses on the BTC calls, the gains on your ETH very often make up for it, so your position still gains value even in a “losing” week.</p><p>For your position to lose value in such a week, BTC has to outpace ETH by more than 4 percentage points, since the strike is 4% above BTC's price. For example, if BTC rises 9% and ETH rises 6% in a week, the calls cost you 5% (the 9% rise minus the 4% buffer) while your ETH gains 6%. You're still up 1%, before even counting the premium.</p><p>ETH's tendency to amplify BTC's moves comes from the gap between their market caps, which is where the name Flippening.money comes from. Once the flippening happens and ETH becomes the bigger asset, this edge will likely disappear.</p></div>
       </details>
       <details>
         <summary>How are the trades chosen?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
-        <div class="a"><p>The vault follows the same rule every week: it sells BTC calls with a strike 4% above BTC's current price, sized to the full dollar value of the vault's ETH. When the calls expire worthless, the USDC premium is swapped to ETH.</p></div>
+        <div class="a"><p>The vault follows the same rule every week: it sells BTC calls with a strike 4% above BTC's current price, sized to the dollar value of the vault's ETH minus any USDC debt. Whenever the vault's USDC balance turns positive, the whole balance is used to buy more ETH.</p></div>
       </details>
       <details>
         <summary>Why a 4% out-of-the-money strike?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
@@ -828,6 +828,12 @@ footer a:hover,footer a:focus-visible{color:#fff}
       <details>
         <summary>The vault only holds ETH. How can it sell BTC calls?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
         <div class="a"><p>The calls settle in cash, so the vault never has to deliver BTC. Its ETH backs them as collateral. If BTC ends the week above the strike, the vault pays the difference in USDC, which can leave its USDC balance negative until new premiums repay it.</p><p>The ETH itself is only at stake in an extreme case: if BTC outruns ETH by roughly 100%, for example BTC doubling while ETH stays flat, the collateral no longer covers the calls and the position can be liquidated.</p></div>
+      </details>
+      <details>
+        <summary>How do you prevent the USDC debt from growing indefinitely?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>When BTC ends the week above the strike, the vault pays the difference in USDC, which leaves it with a USDC debt. If that happens week after week, the debt keeps growing, potentially to the point where the whole vault gets liquidated.</p><p>To prevent that, we size the calls to the vault's net value: the dollar value of all its ETH minus its USDC debt. For example, if the vault holds $100,000 worth of ETH and owes $10,000 in USDC, it sells $90,000 worth of BTC calls instead of $100,000.</p><p>The bigger the debt, the smaller the calls, so the calls are never larger than what the vault actually owns, and the losses shrink as the debt grows instead of piling up. Meanwhile, new premiums go toward repaying the debt first. This stops the debt from snowballing into a liquidation over a run of bad weeks.
+            <!-- What it can't protect against sis an extreme single week, such as BTC doubling while ETH stays flat, which could still liquidate the vault. -->
+        </p></div>
       </details>
       <details>
         <summary>Do I need the flippening to happen?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
